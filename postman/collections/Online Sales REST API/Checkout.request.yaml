@@ -1,0 +1,27 @@
+$kind: http-request
+url: "{{base_url}}/checkout"
+method: POST
+headers:
+  Accept: application/json
+  Authorization: Bearer {{customer_token}}
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "recipient_name": "Budi Customer",
+      "phone": "081234567890",
+      "address": "Jl. Praktikum No. 10, Purwokerto",
+      "shipping_service_id": 1,
+      "items": [
+        {
+          "product_id": 1,
+          "quantity": 2
+        }
+      ]
+    }
+scripts:
+  - type: afterResponse
+    code: if (pm.response.code === 201) pm.collectionVariables.set('order_id', pm.response.json().data.id);
+    language: text/javascript
+order: 6000
